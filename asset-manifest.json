@@ -1,0 +1,16 @@
+{
+  "files": {
+    "main.css": "/om-portfolio/static/css/main.c0c2792c.css",
+    "main.js": "/om-portfolio/static/js/main.ca69fa72.js",
+    "static/media/yogesh.png": "/om-portfolio/static/media/yogesh.ae6610f20060c47093cb.png",
+    "static/media/keshav.png": "/om-portfolio/static/media/keshav.9699c5f20f6a67781418.png",
+    "static/media/Petco.png": "/om-portfolio/static/media/Petco.26659bb9077a303d28e0.png",
+    "index.html": "/om-portfolio/index.html",
+    "main.c0c2792c.css.map": "/om-portfolio/static/css/main.c0c2792c.css.map",
+    "main.ca69fa72.js.map": "/om-portfolio/static/js/main.ca69fa72.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.c0c2792c.css",
+    "static/js/main.ca69fa72.js"
+  ]
+}
