@@ -6,6 +6,7 @@ import shyft from './component/icons/Shyftlab.png';
 import petco from './component/icons/Petco.png';
 import keshav from './component/icons/keshav.png';
 import yogesh from './component/icons/yogesh.png';
+import {useNavbarOffset} from './hooks/useNavbarOffset.ts';
 import ContactSection from './component/contact/contactbyGoogle.jsx';
 
 // A unified ModalData type for simplicity and type safety
@@ -24,6 +25,7 @@ function App() {
     const [toast, setToast] = useState<{ show: boolean, msg: string }>({ show: false, msg: '' });
 
     const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
+    const { headerRef, navOffsetPx } = useNavbarOffset(5);
     const [modalData, setModalData] = useState<ModalData | null>(null);
     const chatMessagesRef = useRef<HTMLDivElement>(null);
     
@@ -231,7 +233,7 @@ function App() {
         <div className="mesh-bg font-sans text-gray-800 antialiased selection:bg-girlish-200 selection:text-girlish-900 min-h-screen relative overflow-x-hidden">
             <canvas id="bg3d" ref={mountRef}></canvas>
 
-            <header className="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 py-3">
+            <header ref={headerRef} className="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 py-3">
                 <nav className="max-w-7xl mx-auto glass-panel rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3 shadow-glass">
                     <a href="#hero" className="flex items-center gap-3 min-w-0 group">
                         <div className="flex flex-col min-w-0">
@@ -317,7 +319,7 @@ function App() {
                 )}
             </header>
 
-            <section id="hero" className="relative z-10 pt-20 sm:pt-32 pb-3 px-4  overflow-hidden">
+            <section id="hero" className="relative z-10 pt-20 sm:pt-32 pb-3 px-4  overflow-hidden" style={{ paddingTop: `${navOffsetPx}px` }}>
                 <div className="max-w-7xl mx-auto space-y-3">
                     <div className="glass-card rounded-3xl px-6 sm:px-10 py-3 sm:py-4 border border-white relative overflow-hidden shadow-glass-lg">
                         <div className="absolute -right-20 -top-20 w-80 h-80 bg-gradient-to-br from-girlish-300/40 to-pink-500/20 rounded-full blur-3xl pointer-events-none"></div>
