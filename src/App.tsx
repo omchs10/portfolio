@@ -25,7 +25,7 @@ function App() {
     const [toast, setToast] = useState<{ show: boolean, msg: string }>({ show: false, msg: '' });
 
     const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
-    const { headerRef, navOffsetPx } = useNavbarOffset(5);
+    const { headerRef, navOffsetPx } = useNavbarOffset(15);
     const [modalData, setModalData] = useState<ModalData | null>(null);
     const chatMessagesRef = useRef<HTMLDivElement>(null);
     
