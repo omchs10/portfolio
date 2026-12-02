@@ -232,69 +232,92 @@ function App() {
             <canvas id="bg3d" ref={mountRef}></canvas>
 
             <header className="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 py-3">
-                <nav className="max-w-7xl mx-auto glass-panel rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between shadow-glass">
-                    <a href="#hero" className="flex items-center gap-3 group">
-                        {/* <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-girlish-600 via-girlish-500 to-pink-400 flex items-center justify-center text-white font-heading font-extrabold text-2xl shadow-3d-pink group-hover:rotate-12 transition-transform duration-300">
-                            O
-                        </div> */}
-                        <div className="flex flex-col">
-                            <span className="font-heading font-bold text-base sm:text-lg text-gray-900 leading-tight">&nbsp;Omprakash Gupta</span>
+                <nav className="max-w-7xl mx-auto glass-panel rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3 shadow-glass">
+                    <a href="#hero" className="flex items-center gap-3 min-w-0 group">
+                        <div className="flex flex-col min-w-0">
+                            <span className="font-heading font-bold text-base sm:text-lg text-gray-900 leading-tight truncate">
+                               &nbsp;Omprakash Gupta
+                            </span>
                             <span className="text-[11px] text-girlish-600 font-semibold tracking-wider flex items-center gap-1">
-                                <i className="fa-solid fa-sparkles text-[9px]"></i>Generative AI & Cloud Architect | Amazon Connect & Contact Center Automation Specialist | Building Agentic Solutions, Serverless Backends & Scalable Full-Stack Products
+                                <i className="fa-solid fa-sparkles text-[9px] shrink-0"></i>
+                                <span className="text-[11px] text-girlish-600 font-semibold leading-snug block">
+                                    Generative AI &amp; Cloud Architect | Amazon Connect &amp; Contact Center Automation Specialist | Building Agentic Solutions, Serverless Backends &amp; Scalable Full-Stack Products
+                                </span>
                             </span>
                         </div>
                     </a>
 
-                    {/* Desktop Navigation Links */}
-                    <div className="hidden xl:flex items-center gap-1 bg-white/70 px-3 py-1.5 rounded-full border border-white/90 shadow-inner">
-                        <a href="#hero" className="px-3 py-1 rounded-full text-xs font-semibold text-gray-700 hover:text-girlish-600 hover:bg-white transition-all">Home</a>
-                        <a href="#about" className="px-3 py-1 rounded-full text-xs font-semibold text-gray-700 hover:text-girlish-600 hover:bg-white transition-all">About & RAG</a>
-                        <a href="#experience" className="px-3 py-1 rounded-full text-xs font-semibold text-gray-700 hover:text-girlish-600 hover:bg-white transition-all">Experience</a>
-                        <a href="#freelance-journey" className="px-3 py-1 rounded-full text-xs font-semibold text-gray-700 hover:text-girlish-600 hover:bg-white transition-all">Freelance Stats</a>
-                        <a href="#projects" className="px-3 py-1 rounded-full text-xs font-semibold text-gray-700 hover:text-girlish-600 hover:bg-white transition-all">Projects</a>
-                        <a href="#agency-startup" className="px-3 py-1 rounded-full text-xs font-semibold text-gray-700 hover:text-girlish-600 hover:bg-white transition-all">Agency & Startup</a>
-                        <a href="#skills-certs" className="px-3 py-1 rounded-full text-xs font-semibold text-gray-700 hover:text-girlish-600 hover:bg-white transition-all">Skills & Certs</a>
-                        <a href="#testimonials" className="px-3 py-1 rounded-full text-xs font-semibold text-gray-700 hover:text-girlish-600 hover:bg-white transition-all">Reviews</a>
-                        <a href="#contact" className="px-3 py-1 rounded-full text-xs font-semibold text-gray-700 hover:text-girlish-600 hover:bg-white transition-all">Contact</a>
-                    </div>
-
-                    {/* Action Buttons in Nav */}
-                    <div className="flex items-center gap-2">
-                        <button onClick={downloadResume} className="hidden sm:flex bg-white/90 text-girlish-700 border border-girlish-300 px-3.5 py-2 rounded-xl text-xs font-bold hover:bg-girlish-50 transition-all items-center gap-1.5 shadow-sm">
+                    {/* Action Buttons + Always-Available Hamburger / Close Toggle */}
+                    <div className="flex items-center gap-2 shrink-0">
+                        <button
+                            type="button"
+                            onClick={downloadResume}
+                            className="hidden sm:flex bg-white/90 text-girlish-700 border border-girlish-300 px-3.5 py-2 rounded-xl text-xs font-bold hover:bg-girlish-50 transition-all items-center gap-1.5 shadow-sm"
+                        >
                             <i className="fa-solid fa-download text-girlish-500"></i>
                             <span>Resume</span>
                         </button>
-                        <button onClick={toggleChatbot} className="bg-gradient-to-r from-girlish-600 to-girlish-400 text-white px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold shadow-3d-pink hover:scale-105 active:scale-95 transition-all flex items-center gap-2">
+                        <button
+                            type="button"
+                            onClick={toggleChatbot}
+                            className="bg-gradient-to-r from-girlish-600 to-girlish-400 text-white px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold shadow-3d-pink hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
+                        >
                             <i className="fa-solid fa-robot animate-bounce"></i>
                             <span className="hidden sm:inline">Ask AI Assistant</span>
                             <span className="sm:hidden">AI</span>
                         </button>
-                        <button onClick={mobileMenuToggle} className="xl:hidden w-9 h-9 rounded-xl bg-white/80 border border-girlish-200 flex items-center justify-center text-girlish-700 hover:bg-girlish-50">
-                            <i className="fa-solid fa-bars text-base"></i>
+                        <button
+                            type="button"
+                            onClick={mobileMenuToggle}
+                            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                            aria-expanded={mobileMenuOpen}
+                            className="w-9 h-9 rounded-xl bg-white/80 border border-girlish-200 flex items-center justify-center text-girlish-700 hover:bg-girlish-50 transition-colors"
+                        >
+                            <i className={`fa-solid ${mobileMenuOpen ? 'fa-xmark' : 'fa-bars'} text-base`}></i>
                         </button>
                     </div>
                 </nav>
 
-                {/* Mobile Menu Dropdown */}
+                {/* Dropdown Menu — Only Expands When mobileMenuOpen Is True */}
                 {mobileMenuOpen && (
-                    <div id="mobileMenu" className="xl:hidden max-w-7xl mx-auto mt-2 glass-panel rounded-2xl p-4 flex flex-col gap-2 shadow-2xl border border-white">
-                        <a href="#hero" onClick={mobileMenuToggle} className="px-4 py-2 rounded-xl hover:bg-girlish-100 font-semibold text-gray-700 text-sm">Home</a>
-                        <a href="#about" onClick={mobileMenuToggle} className="px-4 py-2 rounded-xl hover:bg-girlish-100 font-semibold text-gray-700 text-sm">About & RAG Architecture</a>
-                        <a href="#experience" onClick={mobileMenuToggle} className="px-4 py-2 rounded-xl hover:bg-girlish-100 font-semibold text-gray-700 text-sm">Experience (Shyftlabs & Cognizant)</a>
-                        <a href="#freelance-journey" onClick={mobileMenuToggle} className="px-4 py-2 rounded-xl hover:bg-girlish-100 font-semibold text-gray-700 text-sm">Freelance Journey & Metrics</a>
-                        <a href="#projects" onClick={mobileMenuToggle} className="px-4 py-2 rounded-xl hover:bg-girlish-100 font-semibold text-gray-700 text-sm">All Flagship Projects</a>
-                        <a href="#agency-startup" onClick={mobileMenuToggle} className="px-4 py-2 rounded-xl hover:bg-girlish-100 font-semibold text-gray-700 text-sm">Agency, Startup & R&D</a>
-                        <a href="#skills-certs" onClick={mobileMenuToggle} className="px-4 py-2 rounded-xl hover:bg-girlish-100 font-semibold text-gray-700 text-sm">Skills, Certs & Education</a>
-                        <a href="#testimonials" onClick={mobileMenuToggle} className="px-4 py-2 rounded-xl hover:bg-girlish-100 font-semibold text-gray-700 text-sm">Testimonials & Peer Reviews</a>
-                        <a href="#contact" onClick={mobileMenuToggle} className="px-4 py-2 rounded-xl hover:bg-girlish-100 font-semibold text-gray-700 text-sm">Contact Me</a>
-                        <button onClick={() => { downloadResume(); mobileMenuToggle(); }} className="mt-2 w-full bg-girlish-500 text-white py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-2">
-                            <i className="fa-solid fa-download"></i> Download Resume PDF
-                        </button>
+                    <div className="max-w-7xl mx-auto mt-2 flex justify-end">
+                        <div
+                            id="mobileMenu"
+                            className="w-[25%] min-w-[200px] glass-panel rounded-2xl p-4 flex flex-col gap-2 shadow-2xl border border-white max-h-[80vh] overflow-y-auto"
+                        >
+                            <div className="flex items-center justify-between pb-2 mb-1 border-b border-girlish-100">
+                                <span className="text-xs font-bold uppercase tracking-wider text-girlish-700">Navigation</span>
+                                <button
+                                    type="button"
+                                    onClick={mobileMenuToggle}
+                                    aria-label="Close menu"
+                                    className="w-7 h-7 rounded-lg bg-white/80 text-gray-600 hover:text-girlish-700 flex items-center justify-center"
+                                >
+                                    <i className="fa-solid fa-xmark text-sm"></i>
+                                </button>
+                            </div>
+                            <a href="#hero" onClick={mobileMenuToggle} className="px-4 py-2 rounded-xl hover:bg-girlish-100 font-semibold text-gray-700 text-sm">Home</a>
+                            <a href="#about" onClick={mobileMenuToggle} className="px-4 py-2 rounded-xl hover:bg-girlish-100 font-semibold text-gray-700 text-sm">About Omprakash</a>
+                            <a href="#experience" onClick={mobileMenuToggle} className="px-4 py-2 rounded-xl hover:bg-girlish-100 font-semibold text-gray-700 text-sm">Professional Experience</a>
+                            <a href="#freelance-journey" onClick={mobileMenuToggle} className="px-4 py-2 rounded-xl hover:bg-girlish-100 font-semibold text-gray-700 text-sm">Freelance Journey &amp; Metrics</a>
+                            <a href="#projects" onClick={mobileMenuToggle} className="px-4 py-2 rounded-xl hover:bg-girlish-100 font-semibold text-gray-700 text-sm">Projects</a>
+                            {/* <a href="#agency-startup" onClick={mobileMenuToggle} className="px-4 py-2 rounded-xl hover:bg-girlish-100 font-semibold text-gray-700 text-sm">Agency, Startup &amp; R&amp;D</a> */}
+                            <a href="#skills-certs" onClick={mobileMenuToggle} className="px-4 py-2 rounded-xl hover:bg-girlish-100 font-semibold text-gray-700 text-sm">Tech Stacks &amp; Skills</a>
+                            <a href="#testimonials" onClick={mobileMenuToggle} className="px-4 py-2 rounded-xl hover:bg-girlish-100 font-semibold text-gray-700 text-sm">Peer Reviews</a>
+                            <a href="#contact" onClick={mobileMenuToggle} className="px-4 py-2 rounded-xl hover:bg-girlish-100 font-semibold text-gray-700 text-sm">Contact Me</a>
+                            <button
+                                type="button"
+                                onClick={() => { downloadResume(); mobileMenuToggle(); }}
+                                className="mt-2 w-full bg-girlish-500 text-white py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-2"
+                            >
+                                <i className="fa-solid fa-download"></i> Download Resume PDF
+                            </button>
+                        </div>
                     </div>
                 )}
             </header>
 
-            <section id="hero" className="relative z-10 pt-20 sm:pt-32 pb-3 px-4 overflow-hidden">
+            <section id="hero" className="relative z-10 pt-20 sm:pt-32 pb-3 px-4  overflow-hidden">
                 <div className="max-w-7xl mx-auto space-y-3">
                     <div className="glass-card rounded-3xl px-6 sm:px-10 py-3 sm:py-4 border border-white relative overflow-hidden shadow-glass-lg">
                         <div className="absolute -right-20 -top-20 w-80 h-80 bg-gradient-to-br from-girlish-300/40 to-pink-500/20 rounded-full blur-3xl pointer-events-none"></div>
