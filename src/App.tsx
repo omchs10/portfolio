@@ -1,5 +1,9 @@
 import React, { useEffect, useState, useRef, FormEvent, KeyboardEvent } from 'react';
 import * as THREE from 'three';
+import awsIcon from './component/icons/aws.png';
+import gcpIcon from './component/icons/gcp.png';
+import shyft from './component/icons/Shyftlab.png';  
+import petco from './component/icons/Petco.png';
 
 // A unified ModalData type for simplicity and type safety
 interface ModalData {
@@ -71,14 +75,8 @@ function App() {
 
     const closeModal = () => setIsDetailModalOpen(false);
 
-    // Simplified modal opening from previous turn for consistency
-    const openDetailModal = (data: ModalData) => {
-        setModalData(data);
-        setIsDetailModalOpen(true);
-    };
-
     // Form Handler
-    const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const handleFormSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         showToast('✨ Message received! Omprakash Gupta will get back to you shortly.');
         (e.target as HTMLFormElement).reset();
@@ -232,13 +230,13 @@ function App() {
             <header className="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 py-3">
                 <nav className="max-w-7xl mx-auto glass-panel rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between shadow-glass">
                     <a href="#hero" className="flex items-center gap-3 group">
-                        <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-girlish-600 via-girlish-500 to-pink-400 flex items-center justify-center text-white font-heading font-extrabold text-2xl shadow-3d-pink group-hover:rotate-12 transition-transform duration-300">
+                        {/* <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-girlish-600 via-girlish-500 to-pink-400 flex items-center justify-center text-white font-heading font-extrabold text-2xl shadow-3d-pink group-hover:rotate-12 transition-transform duration-300">
                             O
-                        </div>
+                        </div> */}
                         <div className="flex flex-col">
-                            <span className="font-heading font-bold text-base sm:text-lg text-gray-900 leading-tight">Omprakash Gupta</span>
+                            <span className="font-heading font-bold text-base sm:text-lg text-gray-900 leading-tight">&nbsp;Omprakash Gupta</span>
                             <span className="text-[11px] text-girlish-600 font-semibold tracking-wider flex items-center gap-1">
-                                <i className="fa-solid fa-sparkles text-[9px]"></i> GenAI & Cloud AI Architect
+                                <i className="fa-solid fa-sparkles text-[9px]"></i>Generative AI & Cloud Architect | Amazon Connect & Contact Center Automation Specialist | Building Agentic Solutions, Serverless Backends & Scalable Full-Stack Products
                             </span>
                         </div>
                     </a>
@@ -292,21 +290,40 @@ function App() {
                 )}
             </header>
 
-            <section id="hero" className="relative z-10 pt-28 sm:pt-32 pb-12 px-4 overflow-hidden">
-                <div className="max-w-7xl mx-auto space-y-8">
-                    <div className="glass-card rounded-3xl p-6 sm:p-10 border border-white relative overflow-hidden shadow-glass-lg">
+            <section id="hero" className="relative z-10 pt-20 sm:pt-32 pb-3 px-4 overflow-hidden">
+                <div className="max-w-7xl mx-auto space-y-3">
+                    <div className="glass-card rounded-3xl px-6 sm:px-10 py-3 sm:py-4 border border-white relative overflow-hidden shadow-glass-lg">
                         <div className="absolute -right-20 -top-20 w-80 h-80 bg-gradient-to-br from-girlish-300/40 to-pink-500/20 rounded-full blur-3xl pointer-events-none"></div>
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
                             <div className="lg:col-span-9 space-y-4 text-left">
-                                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-girlish-300 shadow-sm text-girlish-700 text-xs font-bold tracking-wide animate-pulse-glow">
+                                {/* <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-girlish-300 shadow-sm text-girlish-700 text-xs font-bold tracking-wide animate-pulse-glow">
                                     <span className="w-2.5 h-2.5 rounded-full bg-girlish-500 animate-ping"></span>
                                     <span>GenAI Architect & Amazon Connect Specialist</span>
+                                </div> */}
+                                <div className="flex items-center gap-[5px]">
+                                    <span className="inline-flex items-center justify-center px-3 py-1 rounded-full bg-white/90 border border-girlish-200 shadow-sm cursor-default select-none" title="AWS Certified">
+                                        <img src={awsIcon} alt="AWS" className="h-5 w-5 object-contain" />
+                                    </span>
+                                    <span className="inline-flex items-center justify-center px-3 py-1 rounded-full bg-white/90 border border-girlish-200 shadow-sm cursor-default select-none" title="GCP Certified">
+                                        <img src={gcpIcon} alt="GCP" className="h-5 w-5 object-contain" />
+                                    </span>
                                 </div>
                                 <h1 className="font-heading text-3xl sm:text-5xl font-black text-gray-900 tracking-tight leading-tight">
-                                    Building Enterprise <span className="bg-gradient-to-r from-girlish-600 via-girlish-500 to-pink-500 bg-clip-text text-transparent">GenAI, Cloud Agents</span> & Contact Centers ✨
+                                    Building Enterprise <span className="bg-gradient-to-r from-girlish-600 via-girlish-500 to-pink-500 bg-clip-text text-transparent">GenAI, Cloud Agents</span> & Contact Centers 
                                 </h1>
                                 <p className="text-xs sm:text-sm text-gray-700 font-medium leading-relaxed">
-                                    Senior AI & Full-Stack Engineer with <strong>5+ years</strong> experience designing end-to-end RAG pipelines (Amazon Bedrock, Titan Embeddings, OpenSearch Vector DB), serverless cloud contact centers (Amazon Connect, Lex, GCP Vertex AI), and dynamic text-to-SQL analytics.
+                                    Senior Full-Stack AI and Cloud Engineer with over <strong>5.5</strong> years of experience specializing in Generative AI, enterprise contact center automation (Amazon Connect), and serverless cloud architectures. Throughout my career—spanning enterprise implementations at Cognizant, high-volume platforms at Petco, and advanced SaaS products like QPlus—I have focused on bridging the gap between cutting-edge AI models and robust production infrastructure.
+                                    <div className="flex items-center gap-2 text-girlish-700 font-heading font-bold text-sm">
+                                        <span> <br/>What I Specialize In:</span>
+                                    </div>
+                                    <br/>
+                                    <div className="flex flex-wrap gap-1.5">
+                                        <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">Generative AI & RAG Architectures</span>
+                                        <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">Contact Center Engineering</span>
+                                        <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">Full-Stack & Cloud Automation</span>
+                                        <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">LLM Powered Agentic Systems</span>
+                                        <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">CI/CD & Scalable SaaS Solutions</span>
+                                    </div>
                                 </p>
                                 <div className="flex flex-wrap items-center gap-3 pt-2">
                                     <a href="#projects" className="bg-gradient-to-r from-girlish-600 via-girlish-500 to-pink-500 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-xl shadow-3d-pink hover:scale-105 active:scale-95 transition-all flex items-center gap-2">
@@ -328,27 +345,52 @@ function App() {
                                     </a>
                                 </div>
                             </div>
-                            <div className="lg:col-span-3 grid grid-cols-2 gap-3">
-                                <div className="glass-panel p-3.5 rounded-2xl text-center border border-white">
-                                    <span className="font-heading font-black text-xl text-girlish-600">5+ Yrs</span>
-                                    <span className="block text-[10px] text-gray-600 font-semibold mt-0.5">Total Experience</span>
+                            <div className="lg:col-span-3 space-y-4">
+                                <div>
+                                    <h3 className="font-heading font-bold text-sm text-gray-800 mb-2.5">
+                                        Hire me for Full Time
+                                    </h3>
+                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                        <div className="glass-panel p-3.5 rounded-2xl text-center border border-white">
+                                            <span className="font-heading font-black text-xl text-girlish-600">5+ Yrs</span>
+                                            <span className="block text-[10px] text-gray-600 font-semibold mt-0.5">Total Experience</span>
+                                        </div>
+                                        <div className="glass-panel p-3.5 rounded-2xl text-center border border-white">
+                                            <span className="font-heading font-black text-xl text-girlish-600">60 Days</span>
+                                            <span className="block text-[10px] text-gray-600 font-semibold mt-0.5">Notice Period</span>
+                                        </div>
+                                        <div className="glass-panel p-3.5 rounded-2xl text-center border border-white">
+                                            <span className="font-heading font-black text-xl text-girlish-600">₹36-40 LPA</span>
+                                            <span className="block text-[10px] text-gray-600 font-semibold mt-0.5">Expected CTC</span>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div className="glass-panel p-3.5 rounded-2xl text-center border border-white">
-                                    <span className="font-heading font-black text-xl text-girlish-600">2 Months</span>
-                                    <span className="block text-[10px] text-gray-600 font-semibold mt-0.5">Notice Period</span>
-                                </div>
-                                <div className="glass-panel p-3.5 rounded-2xl text-center border border-white">
-                                    <span className="font-heading font-black text-xl text-girlish-600">36-40 LPA</span>
-                                    <span className="block text-[10px] text-gray-600 font-semibold mt-0.5">Expected CTC</span>
-                                </div>
-                                <div className="glass-panel p-3.5 rounded-2xl text-center border border-white">
-                                    <span className="font-heading font-black text-xl text-girlish-600">₹800-2500</span>
-                                    <span className="block text-[10px] text-gray-600 font-semibold mt-0.5">Freelance / hr</span>
+
+                                <hr className="w-16 mx-auto border-gray-300" />
+
+                                <div>
+                                    <h3 className="font-heading font-bold text-sm text-gray-800 mb-2.5">
+                                        Hire me as freelancer
+                                    </h3>
+                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                        <div className="glass-panel p-3.5 rounded-2xl text-center border border-white">
+                                            <span className="font-heading font-black text-xl text-girlish-600">3+</span>
+                                            <span className="block text-[10px] text-gray-600 font-semibold mt-0.5">Client Served</span>
+                                        </div>
+                                        {/* <div className="glass-panel p-3.5 rounded-2xl text-center border border-white">
+                                            <span className="font-heading font-black text-xl text-girlish-600">Immediately</span>
+                                            <span className="block text-[10px] text-gray-600 font-semibold mt-0.5">Availability</span>
+                                        </div> */}
+                                        <div className="glass-panel p-3.5 rounded-2xl text-center border border-white">
+                                            <span className="font-heading font-black text-xl text-girlish-600">₹999-2500</span>
+                                            <span className="block text-[10px] text-gray-600 font-semibold mt-0.5">Rate / hr</span>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div className="w-full glass-card rounded-3xl p-6 sm:p-8 border border-white shadow-3d-card space-y-6">
+                    <div className="w-full glass-card rounded-3xl px-6 sm:px-8 py-3.5 sm:py-4 border border-white shadow-3d-card space-y-4">
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-girlish-200 pb-4">
                             <div className="flex items-center gap-3">
                                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-girlish-600 to-pink-400 text-white flex items-center justify-center text-xl shadow-md">
@@ -359,15 +401,37 @@ function App() {
                                     <h3 className="font-heading text-xl font-bold text-gray-900 mt-0.5">Amazon Connect Full-Stack Developer</h3>
                                     <p className="text-xs text-gray-600 font-medium">Shyftlabs (Petco - Captive) | Noida, India (Jan 2026 - Present)</p>
                                 </div>
-                            </div>
-                            <div className="flex items-center gap-2">
-                                <span className="px-3 py-1 rounded-full bg-aws/10 text-aws-dark text-xs font-bold border border-aws/30 flex items-center gap-1.5">
-                                    <i className="fa-brands fa-aws text-aws"></i> AWS Enterprise Stack
+                                </div>
+                                <div className="flex items-center gap-3">
+                                    <div
+                                        className="ml-auto inline-flex items-center justify-center overflow-hidden"
+                                        title="https://www.shyftlabs.io/"
+                                    >
+                                        <img
+                                            src={shyft}
+                                            alt="Shyftlabs"
+                                            className="w-[75px] h-[75px] max-w-none object-contain"
+                                        />
+                                    </div>
+                                    <div
+                                        className="ml-auto inline-flex items-center justify-center overflow-hidden"
+                                        title="https://www.petco.com/"
+                                    >
+                                        <img
+                                            src={petco}
+                                            alt="Petco"
+                                            className="w-[45px] h-[45px] max-w-none object-contain"
+                                        />
+                                    </div>
+                                </div>                           
+                            {/* <div className="flex items-center gap-[5px]">
+                                <span className="inline-flex items-center justify-center px-3 py-1 rounded-full bg-white/90 border border-girlish-200 shadow-sm cursor-default select-none" title="AWS">
+                                    <img src={awsIcon} alt="AWS" className="h-5 w-5 object-contain" />
                                 </span>
-                                <span className="px-3 py-1 rounded-full bg-gcp/10 text-gcp-dark text-xs font-bold border border-gcp/30 flex items-center gap-1.5">
-                                    <i className="fa-brands fa-google text-gcp"></i> GCP & Vertex AI
+                                <span className="inline-flex items-center justify-center px-3 py-1 rounded-full bg-white/90 border border-girlish-200 shadow-sm cursor-default select-none" title="GCP">
+                                    <img src={gcpIcon} alt="GCP" className="h-5 w-5 object-contain" />
                                 </span>
-                            </div>
+                            </div> */}
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                             <div className="bg-white/80 p-5 rounded-2xl border border-girlish-200 space-y-3">
@@ -376,9 +440,10 @@ function App() {
                                     <span>Current Work at Shyftlabs</span>
                                 </div>
                                 <ul className="text-xs text-gray-700 space-y-2 list-disc list-inside">
-                                    <li>Architecting high-throughput Amazon Connect contact center workflows for Petco North America.</li>
+                                    <li>Architecting high-throughput Amazon Connect contact center workflows for Petco</li>
                                     <li>Building serverless Webchat and IVR routing pipelines using AWS Lambda, Python, and Node.js.</li>
-                                    <li>Integrating Amazon Lex natural language bots to automate customer self-service journeys.</li>
+                                    <li>Integrating contact flows with Amazon Lex, AI agents, CRMs</li>
+                                    <li>Managing and maintaining Petco contact center for millions of customers</li>
                                 </ul>
                             </div>
                             <div className="bg-white/80 p-5 rounded-2xl border border-girlish-200 space-y-3">
@@ -390,25 +455,38 @@ function App() {
                                     <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">Amazon Connect</span>
                                     <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">AWS Lambda</span>
                                     <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">Amazon Lex</span>
-                                    <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">Python 3.11</span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">Python</span>
                                     <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">Node.js</span>
-                                    <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">AWS EventBridge</span>
-                                    <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">DynamoDB</span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">AWS</span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">AI agents</span>
                                     <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">React.js</span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">Agentic Workflows</span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">External APIs</span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">CX Designer</span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">Third-Party Integrations</span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">Bedrock</span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">LLMs</span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">Knowledge Base</span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">Terraform</span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">Gitlab</span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-girlish-100 text-girlish-900 text-[11px] font-bold">Datadog</span>
                                 </div>
                             </div>
                             <div className="bg-white/80 p-5 rounded-2xl border border-girlish-200 space-y-3">
                                 <div className="flex items-center gap-2 text-girlish-700 font-heading font-bold text-sm">
-                                    <i className="fa-solid fa-graduation-cap text-girlish-500"></i>
-                                    <span>Skills Currently Learning</span>
+                                   <i className="fa-solid fa-paw text-girlish-500"></i>
+                                    <span>Notable Projects</span>
                                 </div>
                                 <div className="flex flex-wrap gap-1.5">
-                                    <span className="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-900 text-[11px] font-bold">GCP Vertex AI</span>
-                                    <span className="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-900 text-[11px] font-bold">LangGraph Multi-Agent</span>
-                                    <span className="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-900 text-[11px] font-bold">Vector Quantization</span>
-                                    <span className="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-900 text-[11px] font-bold">Pinecone DB</span>
-                                    <span className="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-900 text-[11px] font-bold">Google Cloud Functions</span>
-                                    <span className="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-900 text-[11px] font-bold">LLM Guardrails</span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-900 text-[11px] font-bold">2 way call transfer</span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-900 text-[11px] font-bold">Contact center enhancement</span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-900 text-[11px] font-bold">Appointment Scheduler</span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-900 text-[11px] font-bold">Order Management & Lookup</span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-900 text-[11px] font-bold">Password Reset Workflow</span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-900 text-[11px] font-bold">Voicemail</span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-900 text-[11px] font-bold">Rewards & Points Lookup</span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-900 text-[11px] font-bold">Custom Chat Widget</span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-900 text-[11px] font-bold">Salesforce Integration</span>
                                 </div>
                             </div>
                         </div>
@@ -416,60 +494,131 @@ function App() {
                 </div>
             </section>
 
-            <main className="relative z-10 max-w-7xl mx-auto px-4 space-y-20 pb-28">
+            <main className="relative z-10 max-w-7xl mx-auto px-4 space-y-5 pb-7">
                  
-                <section id="about" className="scroll-mt-28">
-                  <div className="glass-panel rounded-3xl p-6 sm:p-12 shadow-glass relative overflow-hidden">
-                  <div className="absolute -right-16 -bottom-16 w-64 h-64 bg-girlish-300/30 rounded-full blur-3xl pointer-events-none"></div>
-                
-                  <div className="space-y-8">
-                    
-                      <div className="space-y-2">
-                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-girlish-100 text-girlish-700 font-bold text-xs uppercase tracking-wider">
-                              <i className="fa-solid fa-heart"></i> About Omprakash Gupta
-                          </div>
-                          <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-gray-900">
-                              Pioneering Enterprise AI, RAG Systems & Cloud Contact Center Architecture
-                          </h2>
-                          <p className="text-sm text-gray-600">
-                              I am a result-oriented Full-Stack & GenAI Architect with 5+ years of software engineering experience. My technical journey spans building end-to-end automated contact centers, autonomous chatbot agents, and high-performance Retrieval-Augmented Generation (RAG) applications.
-                          </p>
-                      </div>
+               <section id="about" className="scroll-mt-28">
+                    <div className="glass-panel rounded-3xl px-6 sm:px-12 py-5 sm:py-7 shadow-glass relative overflow-hidden">
+                        <div className="absolute -right-16 -bottom-16 w-64 h-64 bg-girlish-300/30 rounded-full blur-3xl pointer-events-none"></div>
 
-                    {/* Specialized Highlight Box for RAG & Titan Embeddings */}
-                    <div className="glass-card p-6 rounded-2xl border border-white space-y-3 bg-gradient-to-r from-white/90 to-girlish-50/80">
-                        <div className="flex items-center gap-2 text-girlish-700 font-heading font-bold text-base">
-                            <i className="fa-solid fa-diagram-project text-girlish-500"></i>
-                            <span>Deep-Dive RAG Architecture Expertise (Quantum Strides QPlus)</span>
+                        <div className="space-y-5 relative z-10">
+                            {/* Header & Core Story */}
+                            <div className="space-y-2.5">
+                                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-girlish-100 text-girlish-700 font-bold text-xs uppercase tracking-wider">
+                                    <i className="fa-solid fa-heart"></i> About Omprakash Gupta
+                                </div>
+                                <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-gray-900">
+                                    Building Intelligent Contact Centers, Automation & Full-Stack AI Systems
+                                </h2>
+                                <p className="text-sm text-gray-700 leading-relaxed">
+                                    I am a Full-Stack &amp; GenAI Software Engineer with 5.5+ years of continuous, unbroken experience across schooling, higher education, and industry. Originally from <strong>Varanasi</strong>, I completed my CBSE schooling there—finishing secondary education in <strong>2017</strong>—before moving to Delhi to graduate with a <strong>B.Tech in Computer Science and Engineering from National Institute of Technology, Delhi in June 2021</strong>. I began my corporate journey at <strong>Cognizant (June 2021 – January 2026)</strong> and transitioned in <strong>January 2026 to Shyftlab</strong> (GCC for Petco), where I currently build mission-critical Amazon Connect and serverless cloud solutions.
+                                </p>
+                                <p className="text-sm text-gray-600 leading-relaxed">
+                                    My work bridges <strong>contact center engineering</strong> (Amazon Connect, IVR, webchat, Lex, custom CCPs, and rules orchestration), <strong>automation</strong> (workflow orchestration, data pipelines, and end-to-end test automation), <strong>applied AI</strong> (RAG pipelines, Text-to-SQL, agentic assistants, and real-time voice/chat intelligence), and <strong>full-stack software engineering</strong> (Python, Node.js, React, and AWS serverless architectures).
+                                </p>
+                            </div>
+
+                            {/* Passion & 5-Year Career Objective */}
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div className="bg-white/75 p-4 rounded-2xl border border-white space-y-1.5">
+                                    <div className="flex items-center gap-2 text-girlish-700 font-heading font-bold text-sm">
+                                        <i className="fa-solid fa-code text-girlish-500"></i>
+                                        <span>Why Software Engineering Is My Passion</span>
+                                    </div>
+                                    <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                                        What excites me most about software engineering is turning complex, manual operational bottlenecks into clean, resilient systems that save hours of effort and elevate everyday user experiences—whether that means cutting handle times, automating repetitive testing, or letting teams ask natural-language questions over complex data.
+                                    </p>
+                                </div>
+
+                                <div className="bg-white/75 p-4 rounded-2xl border border-white space-y-1.5">
+                                    <div className="flex items-center gap-2 text-girlish-700 font-heading font-bold text-sm">
+                                        <i className="fa-solid fa-compass text-girlish-500"></i>
+                                        <span>5-Year Career Objective</span>
+                                    </div>
+                                    <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                                        Five years into the next phase of my career, I aim to grow into a <strong>Principal / Enterprise AI &amp; Cloud Architect</strong>—leading high-scale autonomous contact center platforms, trustworthy GenAI systems, and high-performing engineering teams that deliver measurable business impact.
+                                    </p>
+                                </div>
+                            </div>
+
+                            {/* Journey Map Timeline Nodes */}
+                            <div className="bg-white/80 p-4 sm:p-5 rounded-2xl border border-girlish-200 space-y-3">
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <div className="flex items-center gap-2 text-girlish-700 font-heading font-bold text-sm sm:text-base">
+                                        <i className="fa-solid fa-route text-girlish-500"></i>
+                                        <span>Career &amp; Academic Journey Map</span>
+                                    </div>
+                                    <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-girlish-100 text-girlish-700">
+                                        Zero Gaps • Schooling to Present
+                                    </span>
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-1">
+                                    <div className="relative p-3 rounded-xl bg-girlish-50/70 border border-girlish-200/80">
+                                        <span className="text-[11px] font-bold text-girlish-600 uppercase block">2017</span>
+                                        <span className="font-heading font-bold text-gray-900 text-xs sm:text-sm block mt-0.5">Secondary Education</span>
+                                        <span className="text-[11px] text-gray-600 block mt-0.5">Varanasi (CBSE)</span>
+                                    </div>
+
+                                    <div className="relative p-3 rounded-xl bg-girlish-50/70 border border-girlish-200/80">
+                                        <span className="text-[11px] font-bold text-girlish-600 uppercase block">June 2021</span>
+                                        <span className="font-heading font-bold text-gray-900 text-xs sm:text-sm block mt-0.5">Completed B.Tech (CSE)</span>
+                                        <span className="text-[11px] text-gray-600 block mt-0.5">NIT Delhi</span>
+                                    </div>
+
+                                    <div className="relative p-3 rounded-xl bg-girlish-50/70 border border-girlish-200/80">
+                                        <span className="text-[11px] font-bold text-girlish-600 uppercase block">June 2021</span>
+                                        <span className="font-heading font-bold text-gray-900 text-xs sm:text-sm block mt-0.5">Joined Cognizant</span>
+                                        <span className="text-[11px] text-gray-600 block mt-0.5">Enterprise &amp; GenAI</span>
+                                    </div>
+
+                                    <div className="relative p-3 rounded-xl bg-girlish-50/70 border border-girlish-200/80">
+                                        <span className="text-[11px] font-bold text-girlish-600 uppercase block">Jan 2026</span>
+                                        <span className="font-heading font-bold text-gray-900 text-xs sm:text-sm block mt-0.5">Left Cognizant</span>
+                                        <span className="text-[11px] text-gray-600 block mt-0.5">~4.5 Yrs Tenure</span>
+                                    </div>
+
+                                    <div className="relative p-3 rounded-xl bg-gradient-to-br from-girlish-100/90 to-white border border-girlish-300">
+                                        <span className="text-[11px] font-bold text-girlish-700 uppercase block">Jan 2026 – Present</span>
+                                        <span className="font-heading font-bold text-gray-900 text-xs sm:text-sm block mt-0.5">Joined Shyftlab</span>
+                                        <span className="text-[11px] text-gray-700 font-medium block mt-0.5">GCC for Petco • Active</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Specialized Highlight Box for RAG & Titan Embeddings */}
+                            {/* <div className="glass-card p-5 sm:p-6 rounded-2xl border border-white space-y-2.5 bg-gradient-to-r from-white/90 to-girlish-50/80">
+                                <div className="flex items-center gap-2 text-girlish-700 font-heading font-bold text-base">
+                                    <i className="fa-solid fa-diagram-project text-girlish-500"></i>
+                                    <span>Deep-Dive RAG Architecture Expertise (Quantum Strides QPlus)</span>
+                                </div>
+                                <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                                    Engineered complete end-to-end RAG workflows: Ingesting unstructured PDFs &amp; images, converting them into clean text via serverless Python pipelines/AWS resources, generating high-dimensional vectors via <strong>Amazon Titan Embeddings (Amazon Bedrock)</strong>, indexing and storing them inside <strong>AWS OpenSearch (acting as Vector DB)</strong>, and running semantic similarity search against user Natural Language Queries (NLQ) to serve contextual prompts to LLMs like Claude and Gemini.
+                                </p>
+                            </div> */}
+
+                            {/* Quick Spec Grid */}
+                            {/* <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1 max-w-4xl">
+                                <div className="bg-white/80 p-4 rounded-2xl border border-girlish-200">
+                                    <span className="text-xs text-girlish-600 font-bold uppercase tracking-wider block">Full-time Readiness</span>
+                                    <span className="font-heading font-bold text-gray-900 text-sm">2 Months Notice Period</span>
+                                    <p className="text-[11px] text-gray-500 mt-1">Expected CTC: 36-40 LPA INR</p>
+                                </div>
+                                <div className="bg-white/80 p-4 rounded-2xl border border-girlish-200">
+                                    <span className="text-xs text-girlish-600 font-bold uppercase tracking-wider block">Freelance Consulting</span>
+                                    <span className="font-heading font-bold text-gray-900 text-sm">₹800 - ₹2,500 / hr</span>
+                                    <p className="text-[11px] text-gray-500 mt-1">Flexible scope &amp; retainer model</p>
+                                </div>
+                                <div className="bg-white/80 p-4 rounded-2xl border border-girlish-200">
+                                    <span className="text-xs text-girlish-600 font-bold uppercase tracking-wider block">Academic Pedigree</span>
+                                    <span className="font-heading font-bold text-gray-900 text-sm">NIT Delhi CSE</span>
+                                    <p className="text-[11px] text-gray-500 mt-1">B.Tech Grad Class of 2021</p>
+                                </div>
+                            </div> */}
                         </div>
-                        <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
-                            Engineered complete end-to-end RAG workflows: Ingesting unstructured PDFs & images, converting them into clean text via serverless Python pipelines/AWS resources, generating high-dimensional vectors via <strong>Amazon Titan Embeddings (Amazon Bedrock)</strong>, indexing and storing them inside <strong>AWS OpenSearch (acting as Vector DB)</strong>, and running semantic similarity search against user Natural Language Queries (NLQ) to serve contextual prompts to LLMs like Claude and Gemini.
-                        </p>
                     </div>
+                </section>
 
-                    {/* Quick Spec Grid */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 max-w-4xl ">
-                        <div className="bg-white/80 p-4 rounded-2xl border border-girlish-200">
-                            <span className="text-xs text-girlish-600 font-bold uppercase tracking-wider block">Full-time Readiness</span>
-                            <span className="font-heading font-bold text-gray-900 text-sm">2 Months Notice Period</span>
-                            <p className="text-[11px] text-gray-500 mt-1">Expected CTC: 36-40 LPA INR</p>
-                        </div>
-                        <div className="bg-white/80 p-4 rounded-2xl border border-girlish-200">
-                            <span className="text-xs text-girlish-600 font-bold uppercase tracking-wider block">Freelance Consulting</span>
-                            <span className="font-heading font-bold text-gray-900 text-sm">₹800 - ₹2,500 / hr</span>
-                            <p className="text-[11px] text-gray-500 mt-1">Flexible scope & retainer model</p>
-                        </div>
-                        <div className="bg-white/80 p-4 rounded-2xl border border-girlish-200">
-                            <span className="text-xs text-girlish-600 font-bold uppercase tracking-wider block">Academic Pedigree</span>
-                            <span className="font-heading font-bold text-gray-900 text-sm">NIT Delhi CSE</span>
-                            <p className="text-[11px] text-gray-500 mt-1">B.Tech Grad Class of 2021</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-                <section id="experience" className="scroll-mt-28 space-y-8">
+                <section id="experience" className="scroll-mt-28 space-y-3">
                     <div className="text-center max-w-2xl mx-auto space-y-2">
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-girlish-100 text-girlish-700 font-bold text-xs uppercase tracking-wider">
                             <i className="fa-solid fa-briefcase"></i> Work Experience
@@ -477,8 +626,8 @@ function App() {
                         <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-gray-900">Professional Journey</h2>
                         <p className="text-gray-600 text-sm">Key roles across enterprise contact centers and AI product development.</p>
                     </div>
-                    <div className="space-y-6">
-                        <div className="glass-card rounded-3xl p-6 sm:p-8 border border-white space-y-4">
+                    <div className="space-y-3">
+                        <div className="glass-card rounded-3xl px-6 sm:px-8 py-3.5 sm:py-4 border border-white space-y-3">
                             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-girlish-200 pb-4">
                                 <div className="flex items-center gap-3">
                                     <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-girlish-600 to-pink-400 text-white flex items-center justify-center text-xl shadow-md">
@@ -509,7 +658,7 @@ function App() {
                                 <span className="px-3 py-1 rounded-full bg-white text-gray-800 text-xs font-semibold border border-girlish-200">Node.js</span>
                             </div>
                         </div>
-                        <div className="glass-card rounded-3xl p-6 sm:p-8 border border-white space-y-4">
+                        <div className="glass-card rounded-3xl px-6 sm:px-8 py-3.5 sm:py-4 border border-white space-y-3">
                             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-girlish-200 pb-4">
                                 <div className="flex items-center gap-3">
                                     <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-600 to-girlish-500 text-white flex items-center justify-center text-xl shadow-md">
@@ -551,7 +700,7 @@ function App() {
                     </div>
                 </section>
 
-                <section id="freelance-journey" className="scroll-mt-28 space-y-8">
+                <section id="freelance-journey" className="scroll-mt-28 space-y-3">
                     <div className="text-center max-w-2xl mx-auto space-y-2">
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-girlish-100 text-girlish-700 font-bold text-xs uppercase tracking-wider">
                             <i className="fa-solid fa-chart-line"></i> Freelance Journey & Metrics
@@ -561,7 +710,7 @@ function App() {
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                        <div onClick={() => openCounterModal({ title: 'Clients Served Worldwide', subtitle: '18+ Clients Across US, UK, India & APAC', overview: 'Delivered custom GenAI architectures, Amazon Connect migrations, and Python serverless tools for startups and mid-market enterprises.', tags: ['Quantum Strides (USA)', 'Petco Digital Squad', 'Fintech Startups', 'Healthcare Bots'] })} className="glass-card rounded-3xl p-6 border border-white text-center cursor-pointer group hover:border-girlish-400">
+                        <div onClick={() => openCounterModal({ title: 'Clients Served Worldwide', subtitle: '18+ Clients Across US, UK, India & APAC', overview: 'Delivered custom GenAI architectures, Amazon Connect migrations, and Python serverless tools for startups and mid-market enterprises.', tags: ['Quantum Strides (USA)', 'Petco Digital Squad', 'Fintech Startups', 'Healthcare Bots'] })} className="glass-card rounded-3xl px-6 py-3.5 sm:py-4 border border-white text-center cursor-pointer group hover:border-girlish-400">
                             <div className="w-12 h-12 mx-auto rounded-2xl bg-girlish-100 text-girlish-600 flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition-transform">
                                 <i className="fa-solid fa-users"></i>
                             </div>
@@ -569,7 +718,7 @@ function App() {
                             <h4 className="font-bold text-gray-900 text-sm mt-1">Clients Served</h4>
                             <p className="text-[11px] text-gray-500 mt-1">Click to view client log</p>
                         </div>
-                        <div onClick={() => openCounterModal({ title: 'Revenue & Operational Cost Impact', subtitle: '$1.5M+ Total Business Savings', overview: 'Saved over $1.5M in client operational overhead through 87% reduction in Power BI report creation costs and 98% faster chatbot regression testing.', tags: ['87% PowerBI Cost Cut', '70% AHT Reduction', '98% Test Time Gain', '80% Bot Deflection'] })} className="glass-card rounded-3xl p-6 border border-white text-center cursor-pointer group hover:border-girlish-400">
+                        <div onClick={() => openCounterModal({ title: 'Revenue & Operational Cost Impact', subtitle: '$1.5M+ Total Business Savings', overview: 'Saved over $1.5M in client operational overhead through 87% reduction in Power BI report creation costs and 98% faster chatbot regression testing.', tags: ['87% PowerBI Cost Cut', '70% AHT Reduction', '98% Test Time Gain', '80% Bot Deflection'] })} className="glass-card rounded-3xl px-6 py-3.5 sm:py-4 border border-white text-center cursor-pointer group hover:border-girlish-400">
                             <div className="w-12 h-12 mx-auto rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition-transform">
                                 <i className="fa-solid fa-dollar-sign"></i>
                             </div>
@@ -577,7 +726,7 @@ function App() {
                             <h4 className="font-bold text-gray-900 text-sm mt-1">Revenue Impacted</h4>
                             <p className="text-[11px] text-gray-500 mt-1">Click to view ROI breakdown</p>
                         </div>
-                        <div onClick={() => openCounterModal({ title: 'Client Satisfaction & Rating', subtitle: '4.98 / 5.0 Average Rating', overview: 'Maintained a near-perfect client rating across freelance platforms for code quality, architectural depth, and on-time project delivery.', tags: ['5.0 Stars - Quantum Strides', '5.0 Stars - CTS Leads', '4.9 Stars - Freelance Upwork'] })} className="glass-card rounded-3xl p-6 border border-white text-center cursor-pointer group hover:border-girlish-400">
+                        <div onClick={() => openCounterModal({ title: 'Client Satisfaction & Rating', subtitle: '4.98 / 5.0 Average Rating', overview: 'Maintained a near-perfect client rating across freelance platforms for code quality, architectural depth, and on-time project delivery.', tags: ['5.0 Stars - Quantum Strides', '5.0 Stars - CTS Leads', '4.9 Stars - Freelance Upwork'] })} className="glass-card rounded-3xl px-6 py-3.5 sm:py-4 border border-white text-center cursor-pointer group hover:border-girlish-400">
                             <div className="w-12 h-12 mx-auto rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition-transform">
                                 <i className="fa-solid fa-star"></i>
                             </div>
@@ -585,7 +734,7 @@ function App() {
                             <h4 className="font-bold text-gray-900 text-sm mt-1">Client Rating</h4>
                             <p className="text-[11px] text-gray-500 mt-1">Click to read client feedback</p>
                         </div>
-                        <div onClick={() => openCounterModal({ title: 'Freelance Consulting Hours', subtitle: '2,500+ Hours Delivered', overview: 'Specialized hourly consulting (₹800 - ₹2,500/hr) in RAG design, Titan Embeddings, AWS OpenSearch setup, and Amazon Connect Stream APIs.', tags: ['₹800 - ₹2500 / hr Rate', 'Retainer Projects', 'Fixed Scope Builds', 'Code Reviews'] })} className="glass-card rounded-3xl p-6 border border-white text-center cursor-pointer group hover:border-girlish-400">
+                        <div onClick={() => openCounterModal({ title: 'Freelance Consulting Hours', subtitle: '2,500+ Hours Delivered', overview: 'Specialized hourly consulting (₹800 - ₹2,500/hr) in RAG design, Titan Embeddings, AWS OpenSearch setup, and Amazon Connect Stream APIs.', tags: ['₹800 - ₹2500 / hr Rate', 'Retainer Projects', 'Fixed Scope Builds', 'Code Reviews'] })} className="glass-card rounded-3xl px-6 py-3.5 sm:py-4 border border-white text-center cursor-pointer group hover:border-girlish-400">
                             <div className="w-12 h-12 mx-auto rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition-transform">
                                 <i className="fa-solid fa-clock"></i>
                             </div>
@@ -596,7 +745,7 @@ function App() {
                     </div>
                 </section>
 
-                <section id="projects" className="scroll-mt-28 space-y-8">
+                <section id="projects" className="scroll-mt-28 space-y-3">
                     <div className="text-center max-w-2xl mx-auto space-y-2">
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-girlish-100 text-girlish-700 font-bold text-xs uppercase tracking-wider">
                             <i className="fa-solid fa-code font-bold"></i> Architectural Portfolio
@@ -606,7 +755,7 @@ function App() {
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        <div onClick={() => openProjectModal({ title: 'GenAI Agentic Chatbot & RAG Architecture (QPlus)', subtitle: 'Quantum Strides | Remote / Freelance', overview: 'Architected an end-to-end RAG application designed to process unstructured documents (PDFs & images) alongside structured RDS data. Engineered the end-to-end ingestion and retrieval pipeline.', impact: 'File Hydration & Vector Search: Extracted text from files via Python scripts and serverless AWS tools, generated high-dimensional vector embeddings using Amazon Titan Embeddings via Amazon Bedrock, indexed vectors into AWS OpenSearch Vector DB, and performed semantic similarity search on NLQ queries to pass relevant context to LLMs (Claude/Gemini) via Bedrock. Reduced query latency by 65%.', tags: ['AWS Bedrock', 'Amazon Titan Embeddings', 'AWS OpenSearch (Vector DB)', 'Python (Text Parsing)', 'AWS Lambda', 'Amazon RDS', 'React.js', 'WebSockets'] })} className="glass-card rounded-3xl p-6 border border-white cursor-pointer flex flex-col justify-between group">
+                        <div onClick={() => openProjectModal({ title: 'GenAI Agentic Chatbot & RAG Architecture (QPlus)', subtitle: 'Quantum Strides | Remote / Freelance', overview: 'Architected an end-to-end RAG application designed to process unstructured documents (PDFs & images) alongside structured RDS data. Engineered the end-to-end ingestion and retrieval pipeline.', impact: 'File Hydration & Vector Search: Extracted text from files via Python scripts and serverless AWS tools, generated high-dimensional vector embeddings using Amazon Titan Embeddings via Amazon Bedrock, indexed vectors into AWS OpenSearch Vector DB, and performed semantic similarity search on NLQ queries to pass relevant context to LLMs (Claude/Gemini) via Bedrock. Reduced query latency by 65%.', tags: ['AWS Bedrock', 'Amazon Titan Embeddings', 'AWS OpenSearch (Vector DB)', 'Python (Text Parsing)', 'AWS Lambda', 'Amazon RDS', 'React.js', 'WebSockets'] })} className="glass-card rounded-3xl px-6 py-4 border border-white cursor-pointer flex flex-col justify-between group">
                             <div>
                                 <div className="flex items-center justify-between">
                                     <span className="text-[10px] font-bold text-girlish-700 bg-girlish-100 px-3 py-1 rounded-full uppercase tracking-wider">RAG & Vector Search</span>
@@ -622,7 +771,7 @@ function App() {
                                 <span className="text-xs font-bold text-girlish-600 group-hover:underline">View Architecture →</span>
                             </div>
                         </div>
-                        <div onClick={() => openProjectModal({ title: 'GenAI Power BI Visuals Generator', subtitle: 'Cognizant | Enterprise Client Project', overview: 'Developed a Natural Language Understanding (NLU) engine to automate the creation of Power BI visuals and dashboards. The system translates plain English queries from business users into executable SQL queries.', impact: 'The engine leverages LLMs (Gemini Flash 2.0 / Bedrock) for Text-to-SQL generation against Amazon RDS databases. This automation led to a 90% reduction in report creation time and an 87% decrease in associated operational costs for the client.', tags: ['GCP Vertex AI', 'Gemini Flash 2.0', 'AWS Bedrock', 'Text-to-SQL', 'Amazon RDS', 'Power BI API', 'Python', 'Flask'] })} className="glass-card rounded-3xl p-6 border border-white cursor-pointer flex flex-col justify-between group">
+                        <div onClick={() => openProjectModal({ title: 'GenAI Power BI Visuals Generator', subtitle: 'Cognizant | Enterprise Client Project', overview: 'Developed a Natural Language Understanding (NLU) engine to automate the creation of Power BI visuals and dashboards. The system translates plain English queries from business users into executable SQL queries.', impact: 'The engine leverages LLMs (Gemini Flash 2.0 / Bedrock) for Text-to-SQL generation against Amazon RDS databases. This automation led to a 90% reduction in report creation time and an 87% decrease in associated operational costs for the client.', tags: ['GCP Vertex AI', 'Gemini Flash 2.0', 'AWS Bedrock', 'Text-to-SQL', 'Amazon RDS', 'Power BI API', 'Python', 'Flask'] })} className="glass-card rounded-3xl px-6 py-4 border border-white cursor-pointer flex flex-col justify-between group">
                             <div>
                                 <div className="flex items-center justify-between">
                                     <span className="text-[10px] font-bold text-blue-700 bg-blue-100 px-3 py-1 rounded-full uppercase tracking-wider">Text-to-SQL</span>
@@ -638,7 +787,7 @@ function App() {
                                 <span className="text-xs font-bold text-girlish-600 group-hover:underline">View Architecture →</span>
                             </div>
                         </div>
-                        <div onClick={() => openProjectModal({ title: 'DIR & Rules Engine Platform', subtitle: 'Cognizant | Internal Product', overview: 'Led the development of a UI-driven orchestration engine that allows non-technical business managers to design and deploy complex Amazon Connect contact center routing flows without writing code.', impact: 'The platform provided a drag-and-drop interface for rule creation, condition logic, and routing actions, which were then translated into executable Amazon Connect configurations. This resulted in an 80% reduction in setup and modification time for contact flows.', tags: ['Amazon Connect', 'React.js', 'Node.js', 'AWS Lambda', 'DynamoDB', 'UI/UX Design', 'Serverless Framework'] })} className="glass-card rounded-3xl p-6 border border-white cursor-pointer flex flex-col justify-between group">
+                        <div onClick={() => openProjectModal({ title: 'DIR & Rules Engine Platform', subtitle: 'Cognizant | Internal Product', overview: 'Led the development of a UI-driven orchestration engine that allows non-technical business managers to design and deploy complex Amazon Connect contact center routing flows without writing code.', impact: 'The platform provided a drag-and-drop interface for rule creation, condition logic, and routing actions, which were then translated into executable Amazon Connect configurations. This resulted in an 80% reduction in setup and modification time for contact flows.', tags: ['Amazon Connect', 'React.js', 'Node.js', 'AWS Lambda', 'DynamoDB', 'UI/UX Design', 'Serverless Framework'] })} className="glass-card rounded-3xl px-6 py-4 border border-white cursor-pointer flex flex-col justify-between group">
                             <div>
                                 <div className="flex items-center justify-between">
                                     <span className="text-[10px] font-bold text-orange-700 bg-orange-100 px-3 py-1 rounded-full uppercase tracking-wider">Contact Center Automation</span>
@@ -654,7 +803,7 @@ function App() {
                                 <span className="text-xs font-bold text-girlish-600 group-hover:underline">View Architecture →</span>
                             </div>
                         </div>
-                        <div onClick={() => openProjectModal({ title: 'Custom CCP Agent Control Panel', subtitle: 'Cognizant | Banking Client', overview: 'Built a bespoke agent desktop application from the ground up using the Amazon Connect Stream API. The goal was to create a unified agent experience with advanced AI-powered assistance features.', impact: 'The panel integrated real-time sentiment analysis, live call translation, and post-call summaries powered by Amazon Q. This rich feature set contributed to a 70% reduction in Average Handle Time (AHT) and significantly improved agent efficiency.', tags: ['Amazon Connect Stream API', 'React.js', 'WebSockets', 'Amazon Transcribe', 'Amazon Comprehend', 'Amazon Q', 'Next.js'] })} className="glass-card rounded-3xl p-6 border border-white cursor-pointer flex flex-col justify-between group">
+                        <div onClick={() => openProjectModal({ title: 'Custom CCP Agent Control Panel', subtitle: 'Cognizant | Banking Client', overview: 'Built a bespoke agent desktop application from the ground up using the Amazon Connect Stream API. The goal was to create a unified agent experience with advanced AI-powered assistance features.', impact: 'The panel integrated real-time sentiment analysis, live call translation, and post-call summaries powered by Amazon Q. This rich feature set contributed to a 70% reduction in Average Handle Time (AHT) and significantly improved agent efficiency.', tags: ['Amazon Connect Stream API', 'React.js', 'WebSockets', 'Amazon Transcribe', 'Amazon Comprehend', 'Amazon Q', 'Next.js'] })} className="glass-card rounded-3xl px-6 py-4 border border-white cursor-pointer flex flex-col justify-between group">
                             <div>
                                 <div className="flex items-center justify-between">
                                     <span className="text-[10px] font-bold text-cyan-700 bg-cyan-100 px-3 py-1 rounded-full uppercase tracking-wider">Agent Desktop AI</span>
@@ -670,7 +819,7 @@ function App() {
                                 <span className="text-xs font-bold text-girlish-600 group-hover:underline">View Architecture →</span>
                             </div>
                         </div>
-                        <div onClick={() => openProjectModal({ title: 'Omnichannel Bot Orchestrations', subtitle: 'Cognizant | Healthcare & Finance Clients', overview: 'Designed and deployed a suite of conversational AI bots across multiple channels, including Webchat, IVR, and WhatsApp, for major clients in the Banking and Healthcare sectors.', impact: 'The bots, powered by Amazon Lex and AWS Bedrock, handled a wide range of customer queries, from appointment scheduling to account balance inquiries. Achieved an average 80% deflection rate, successfully resolving customer issues without human agent intervention.', tags: ['Amazon Lex', 'AWS Bedrock (Claude)', 'WhatsApp API', 'Twilio', 'Serverless', 'Multi-channel', 'Dialogflow CX'] })} className="glass-card rounded-3xl p-6 border border-white cursor-pointer flex flex-col justify-between group">
+                        <div onClick={() => openProjectModal({ title: 'Omnichannel Bot Orchestrations', subtitle: 'Cognizant | Healthcare & Finance Clients', overview: 'Designed and deployed a suite of conversational AI bots across multiple channels, including Webchat, IVR, and WhatsApp, for major clients in the Banking and Healthcare sectors.', impact: 'The bots, powered by Amazon Lex and AWS Bedrock, handled a wide range of customer queries, from appointment scheduling to account balance inquiries. Achieved an average 80% deflection rate, successfully resolving customer issues without human agent intervention.', tags: ['Amazon Lex', 'AWS Bedrock (Claude)', 'WhatsApp API', 'Twilio', 'Serverless', 'Multi-channel', 'Dialogflow CX'] })} className="glass-card rounded-3xl px-6 py-4 border border-white cursor-pointer flex flex-col justify-between group">
                             <div>
                                 <div className="flex items-center justify-between">
                                     <span className="text-[10px] font-bold text-indigo-700 bg-indigo-100 px-3 py-1 rounded-full uppercase tracking-wider">Conversational AI</span>
@@ -689,7 +838,7 @@ function App() {
                     </div>
                 </section>
 
-                <section id="agency-startup" className="scroll-mt-28 space-y-8">
+                <section id="agency-startup" className="scroll-mt-28 space-y-3">
                     <div className="text-center max-w-2xl mx-auto space-y-2">
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-girlish-100 text-girlish-700 font-bold text-xs uppercase tracking-wider">
                             <i className="fa-solid fa-rocket"></i> Agency, Startup & R&D
@@ -698,7 +847,7 @@ function App() {
                         <p className="text-gray-600 text-sm">Click any card to read details on my developer collective, startup incubation, and research labs.</p>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                        <div onClick={() => openGenericModal({ title: 'Active Freelance Consulting Services', subtitle: 'Hourly Rate: ₹800 - ₹2,500 / hr (Project Dependent)', overview: 'Offering architectural consulting and hands-on execution for enterprise clients looking to adopt GenAI RAG pipelines, AWS Bedrock, and Amazon Connect migrations.', impact: 'Key offerings include: RAG System Architecture, Vector DB Indexing (OpenSearch/Pinecone), Chatbot Regression Testing Pipelines, and Full-Stack AWS Serverless Development.', tags: ['RAG Consulting', 'Amazon Connect', 'AWS Bedrock', 'Python Tools', 'React Apps'] })} className="glass-card rounded-3xl p-6 border border-white cursor-pointer flex flex-col justify-between group">
+                        <div onClick={() => openGenericModal({ title: 'Active Freelance Consulting Services', subtitle: 'Hourly Rate: ₹800 - ₹2,500 / hr (Project Dependent)', overview: 'Offering architectural consulting and hands-on execution for enterprise clients looking to adopt GenAI RAG pipelines, AWS Bedrock, and Amazon Connect migrations.', impact: 'Key offerings include: RAG System Architecture, Vector DB Indexing (OpenSearch/Pinecone), Chatbot Regression Testing Pipelines, and Full-Stack AWS Serverless Development.', tags: ['RAG Consulting', 'Amazon Connect', 'AWS Bedrock', 'Python Tools', 'React Apps'] })} className="glass-card rounded-3xl px-6 py-4 border border-white cursor-pointer flex flex-col justify-between group">
                             <div>
                                 <div className="w-10 h-10 rounded-xl bg-girlish-100 text-girlish-600 flex items-center justify-center text-lg mb-3">
                                     <i className="fa-solid fa-handshake-angle"></i>
@@ -710,7 +859,7 @@ function App() {
                                 <span className="text-xs font-bold text-girlish-600 group-hover:underline">View Offerings →</span>
                             </div>
                         </div>
-                        <div onClick={() => openGenericModal({ title: 'Quantum Strides - Developer Collective', subtitle: 'Co-Founder & Principal Architect', overview: 'Co-founded a remote-first developer collective focused on delivering high-impact GenAI and Cloud solutions for US-based clients. Our team specializes in rapid prototyping and scalable production deployments.', impact: 'As Principal Architect, I lead technical discovery, design system architectures, and mentor junior engineers. We have successfully delivered projects for clients in fintech, e-commerce, and healthcare, maintaining a 100% client satisfaction rate.', tags: ['Team Leadership', 'System Design', 'Client Management', 'Agile', 'Remote Work'] })} className="glass-card rounded-3xl p-6 border border-white cursor-pointer flex flex-col justify-between group">
+                        <div onClick={() => openGenericModal({ title: 'Quantum Strides - Developer Collective', subtitle: 'Co-Founder & Principal Architect', overview: 'Co-founded a remote-first developer collective focused on delivering high-impact GenAI and Cloud solutions for US-based clients. Our team specializes in rapid prototyping and scalable production deployments.', impact: 'As Principal Architect, I lead technical discovery, design system architectures, and mentor junior engineers. We have successfully delivered projects for clients in fintech, e-commerce, and healthcare, maintaining a 100% client satisfaction rate.', tags: ['Team Leadership', 'System Design', 'Client Management', 'Agile', 'Remote Work'] })} className="glass-card rounded-3xl px-6 py-4 border border-white cursor-pointer flex flex-col justify-between group">
                             <div>
                                 <div className="w-10 h-10 rounded-xl bg-girlish-100 text-girlish-600 flex items-center justify-center text-lg mb-3">
                                     <i className="fa-solid fa-people-group"></i>
@@ -722,7 +871,7 @@ function App() {
                                 <span className="text-xs font-bold text-girlish-600 group-hover:underline">View Collective →</span>
                             </div>
                         </div>
-                        <div onClick={() => openGenericModal({ title: 'Startup Incubation & R&D', subtitle: 'Personal Research & Development Wing', overview: 'Dedicated R&D initiative to explore emerging AI/ML technologies and incubate potential startup ideas. Current focus is on multi-agent systems and advanced vector quantization techniques.', impact: 'This lab serves as my personal sandbox for testing new frameworks (e.g., LangGraph), evaluating novel database technologies (e.g., Pinecone), and building proof-of-concepts for future products. It fuels my continuous learning and keeps my skills at the cutting edge.', tags: ['LangGraph', 'Multi-Agent Systems', 'Vector Quantization', 'Pinecone DB', 'R&D', 'Prototyping'] })} className="glass-card rounded-3xl p-6 border border-white cursor-pointer flex flex-col justify-between group">
+                        <div onClick={() => openGenericModal({ title: 'Startup Incubation & R&D', subtitle: 'Personal Research & Development Wing', overview: 'Dedicated R&D initiative to explore emerging AI/ML technologies and incubate potential startup ideas. Current focus is on multi-agent systems and advanced vector quantization techniques.', impact: 'This lab serves as my personal sandbox for testing new frameworks (e.g., LangGraph), evaluating novel database technologies (e.g., Pinecone), and building proof-of-concepts for future products. It fuels my continuous learning and keeps my skills at the cutting edge.', tags: ['LangGraph', 'Multi-Agent Systems', 'Vector Quantization', 'Pinecone DB', 'R&D', 'Prototyping'] })} className="glass-card rounded-3xl px-6 py-4 border border-white cursor-pointer flex flex-col justify-between group">
                             <div>
                                 <div className="w-10 h-10 rounded-xl bg-girlish-100 text-girlish-600 flex items-center justify-center text-lg mb-3">
                                     <i className="fa-solid fa-flask-vial"></i>
@@ -734,7 +883,7 @@ function App() {
                                 <span className="text-xs font-bold text-girlish-600 group-hover:underline">View Research →</span>
                             </div>
                         </div>
-                        <div onClick={() => openGenericModal({ title: 'Open Source Contributions', subtitle: 'Community & Code Collaborator', overview: 'Actively contribute to open-source projects and maintain several of my own repositories. I believe in the power of community-driven development to solve complex problems.', impact: 'Contributions include bug fixes, feature enhancements, and documentation improvements for various Python and JavaScript libraries. My personal projects, including AI-powered developer tools and serverless templates, are available on my GitHub for public use and collaboration.', tags: ['GitHub', 'Python', 'JavaScript', 'Developer Tools', 'Serverless Templates', 'Community'] })} className="glass-card rounded-3xl p-6 border border-white cursor-pointer flex flex-col justify-between group">
+                        <div onClick={() => openGenericModal({ title: 'Open Source Contributions', subtitle: 'Community & Code Collaborator', overview: 'Actively contribute to open-source projects and maintain several of my own repositories. I believe in the power of community-driven development to solve complex problems.', impact: 'Contributions include bug fixes, feature enhancements, and documentation improvements for various Python and JavaScript libraries. My personal projects, including AI-powered developer tools and serverless templates, are available on my GitHub for public use and collaboration.', tags: ['GitHub', 'Python', 'JavaScript', 'Developer Tools', 'Serverless Templates', 'Community'] })} className="glass-card rounded-3xl px-6 py-4 border border-white cursor-pointer flex flex-col justify-between group">
                             <div>
                                 <div className="w-10 h-10 rounded-xl bg-girlish-100 text-girlish-600 flex items-center justify-center text-lg mb-3">
                                     <i className="fa-brands fa-github"></i>
@@ -749,7 +898,7 @@ function App() {
                     </div>
                 </section>
 
-                <section id="technical-skills" className="scroll-mt-28 space-y-8">
+                <section id="technical-skills" className="scroll-mt-28 space-y-3">
                     <div className="text-center max-w-2xl mx-auto space-y-2">
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-girlish-100 text-girlish-700 font-bold text-xs uppercase tracking-wider">
                             <i className="fa-solid fa-microchip"></i> Technical Skills
@@ -757,7 +906,7 @@ function App() {
                         <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-gray-900">Core Technology Stack</h2>
                         <p className="text-gray-600 text-sm">A comprehensive overview of the primary languages, frameworks, and platforms I utilize to build modern, scalable, and intelligent applications.</p>
                     </div>
-                    <div className="glass-panel rounded-3xl p-6 sm:p-10 shadow-glass space-y-8">
+                    <div className="glass-panel rounded-3xl px-6 sm:px-10 py-3 sm:py-4 shadow-glass space-y-3">
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                             <div className="glass-card rounded-2xl p-6 border border-white space-y-3">
                                 <h3 className="font-heading text-lg font-bold text-gray-900 flex items-center gap-2"><i className="fa-solid fa-microchip text-girlish-500"></i> Generative AI & Vector DB</h3>
@@ -801,7 +950,7 @@ function App() {
                     </div>
                 </section>
 
-                <section id="qualifications" className="scroll-mt-28 space-y-8">
+                <section id="qualifications" className="scroll-mt-28 space-y-3">
                     <div className=" text-center space-y-2">
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-girlish-100 text-girlish-700 font-bold text-xs uppercase tracking-wider">
                             <i className="fa-solid fa-award"></i> Qualifications & Certifications
@@ -809,7 +958,7 @@ function App() {
                         <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-gray-900">Academic & Professional Credentials</h2>
                         <p className="text-gray-600 text-sm">My formal education, industry-recognized certifications, and key professional achievements that form the foundation of my expertise.</p>
                     </div>
-                    <div className="glass-panel rounded-3xl p-6 sm:p-10 shadow-glass">
+                    <div className="glass-panel rounded-3xl px-6 sm:px-10 py-3 sm:py-4 shadow-glass">
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                             <div className="glass-card rounded-2xl p-6 border border-white space-y-3">
                                 <h3 className="font-heading text-lg font-bold text-gray-900 flex items-center gap-2"><i className="fa-solid fa-certificate text-girlish-500"></i> Certifications</h3>
@@ -819,6 +968,7 @@ function App() {
                                 </ul>
                             </div>                            
                             <div className="glass-card rounded-2xl p-6 border border-white space-y-3">
+                                
                                 <h3 className="font-heading text-lg font-bold text-gray-900 flex items-center gap-2"><i className="fa-solid fa-graduation-cap text-girlish-500"></i> Education & Honors</h3>
                                 <ul className="space-y-3 text-sm">
                                     <li className="flex items-start gap-3"><i className="fa-solid fa-school text-blue-500 mt-1"></i><div><span className="font-bold text-gray-800">B.Tech, Computer Science & Engineering</span><p className="text-xs text-gray-600">National Institute of Technology, Delhi (2017 - 2021)</p></div></li>
@@ -837,7 +987,7 @@ function App() {
                     </div>
                 </section>
 
-                <section id="testimonials" className="scroll-mt-28 space-y-8">
+                <section id="testimonials" className="scroll-mt-28 space-y-3">
                     <div className="text-center max-w-2xl mx-auto space-y-2">
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-girlish-100 text-girlish-700 font-bold text-xs uppercase tracking-wider">
                             <i className="fa-solid fa-comments"></i> Endorsements
@@ -846,7 +996,7 @@ function App() {
                         <p className="text-gray-600 text-sm">Feedback from engineering directors, product managers, and freelance clients.</p>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        <div className="glass-card rounded-3xl p-6 sm:p-8 border border-white space-y-4">
+                        <div className="glass-card rounded-3xl px-6 sm:px-8 py-3.5 sm:py-4 border border-white space-y-3">
                             <div className="flex items-center gap-3">
                                 <img src="https://i.pravatar.cc/48?u=director" alt="Testimonial" className="w-12 h-12 rounded-full border-2 border-girlish-300 shadow-md" />
                                 <div>
@@ -858,7 +1008,7 @@ function App() {
                                 "Omprakash's expertise in RAG architecture and AWS Bedrock was instrumental in launching our QPlus platform. His ability to translate complex requirements into a scalable, efficient system is second to none. He's a true architect and a pleasure to work with."
                             </p>
                         </div>
-                        <div className="glass-card rounded-3xl p-6 sm:p-8 border border-white space-y-4">
+                        <div className="glass-card rounded-3xl px-6 sm:px-8 py-3.5 sm:py-4 border border-white space-y-3">
                             <div className="flex items-center gap-3">
                                 <img src="https://i.pravatar.cc/48?u=manager" alt="Testimonial" className="w-12 h-12 rounded-full border-2 border-girlish-300 shadow-md" />
                                 <div>
@@ -870,7 +1020,7 @@ function App() {
                                 "Working with Omprakash on the GenAI Power BI project was a game-changer. He consistently delivered high-quality code ahead of schedule and his deep understanding of both AI and business needs ensured we built a product that delivered massive value."
                             </p>
                         </div>
-                        <div className="glass-card rounded-3xl p-6 sm:p-8 border border-white space-y-4">
+                        <div className="glass-card rounded-3xl px-6 sm:px-8 py-3.5 sm:py-4 border border-white space-y-3">
                             <div className="flex items-center gap-3">
                                 <img src="https://i.pravatar.cc/48?u=architect" alt="Testimonial" className="w-12 h-12 rounded-full border-2 border-girlish-300 shadow-md" />
                                 <div>
@@ -886,7 +1036,7 @@ function App() {
                 </section>
 
                 <section id="contact" className="scroll-mt-28">
-                    <div className="glass-panel rounded-3xl p-6 sm:p-12 shadow-glass relative overflow-hidden">
+                    <div className="glass-panel rounded-3xl px-6 sm:px-12 py-3 sm:py-5 shadow-glass relative overflow-hidden">
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
                             <div className="lg:col-span-5 space-y-5">
                                 <h2 className="font-heading text-3xl font-black text-gray-900">Let's Build Together</h2>
@@ -900,7 +1050,7 @@ function App() {
                                 </div>
                             </div>
                             <div className="lg:col-span-7">
-                                <form onSubmit={handleFormSubmit} className="glass-card rounded-2xl p-6 sm:p-8 space-y-4 border border-white">
+                                <form onSubmit={handleFormSubmit} className="glass-card rounded-2xl px-6 sm:px-8 py-3.5 sm:py-4 space-y-3 border border-white">
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <input type="text" placeholder="Your Name" required className="w-full px-4 py-2.5 rounded-xl bg-white/80 border border-girlish-200 text-xs focus:outline-none focus:border-girlish-500" />
                                         <input type="email" placeholder="Your Email" required className="w-full px-4 py-2.5 rounded-xl bg-white/80 border border-girlish-200 text-xs focus:outline-none focus:border-girlish-500" />
@@ -917,7 +1067,7 @@ function App() {
 
             <footer className="relative z-10 border-t border-girlish-200 py-8 bg-white/70 backdrop-blur-md text-center text-xs text-gray-600">
                 <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <span className="font-heading font-bold text-gray-900">Omprakash Gupta © 2026 | GenAI & Cloud Architect</span>
+                    <span className="font-heading font-bold text-gray-900">Omprakash Gupta © 2026 | Generative AI & Cloud Architect | Amazon Connect & Contact Center Automation Specialist | Building Agentic Solutions, Serverless Backends & Scalable Full-Stack Products</span>
                     <div className="flex items-center gap-4 text-girlish-700 font-semibold">
                         <a href="#hero" className="hover:underline">Back to top ↑</a>
                     </div>
