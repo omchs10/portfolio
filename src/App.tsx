@@ -241,7 +241,7 @@ function App() {
                             <span className="text-[11px] text-girlish-600 font-semibold tracking-wider flex items-center gap-1">
                                 <i className="fa-solid fa-sparkles text-[9px] shrink-0"></i>
                                 <span className="text-[11px] text-girlish-600 font-semibold leading-snug block">
-                                    Generative AI &amp; Cloud Architect | Amazon Connect &amp; Contact Center Automation Specialist | Building Agentic Solutions, Serverless Backends &amp; Scalable Full-Stack Products
+                                    CX | Building Agentic Solutions, Serverless Backends &amp; Scalable Full-Stack Products
                                 </span>
                             </span>
                         </div>
