@@ -460,9 +460,8 @@ function App() {
                                     <p className="text-xs text-gray-600 font-medium">Shyftlabs (Petco - Captive) | Noida, India (Jan 2026 - Present)</p>
                                 </div>
                                 </div>
-                                <div className="flex items-center gap-3">
+                                <div className="flex items-center gap-3 ml-auto inline-flex items-center justify-center overflow-hidden">
                                     <div
-                                        className="ml-auto inline-flex items-center justify-center overflow-hidden"
                                         title="https://www.shyftlabs.io/"
                                     >
                                         <img
@@ -472,7 +471,6 @@ function App() {
                                         />
                                     </div>
                                     <div
-                                        className="ml-auto inline-flex items-center justify-center overflow-hidden"
                                         title="https://www.petco.com/"
                                     >
                                         <img
