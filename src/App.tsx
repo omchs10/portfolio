@@ -49,9 +49,13 @@ function App() {
     // Resume Download Simulation
     const downloadResume = () => {
         showToast('Downloading Omprakash Gupta Resume PDF...');
+        const directDownloadUrl =
+            'https://drive.google.com/uc?export=download&id=1mpMJwGTfDDJvPXq9wx2rjfesAZA-E8Dl';
+
         const link = document.createElement('a');
-        link.href = '#'; // In a real app, you'd point to the PDF file
-        link.setAttribute('download', 'Resume_Omprakash_Gupta.pdf');
+        link.href = directDownloadUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
