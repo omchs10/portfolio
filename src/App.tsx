@@ -415,42 +415,33 @@ function App() {
                             <div className="lg:col-span-3 space-y-4">
                                 <div>
                                     <h3 className="font-heading font-bold text-sm text-gray-800 mb-2.5">
-                                        Hire me for Full Time
+                                        Work &amp; Collaboration
                                     </h3>
-                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                        <div className="glass-panel p-3.5 rounded-2xl text-center border border-white">
-                                            <span className="font-heading font-black text-xl text-girlish-600">5+ Yrs</span>
-                                            <span className="block text-[10px] text-gray-600 font-semibold mt-0.5">Total Experience</span>
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div className="glass-panel p-3.5 rounded-2xl border border-white">
+                                            <span className="font-heading font-black text-base text-girlish-600 block">
+                                                Full-Time Roles
+                                            </span>
+                                            <p className="text-xs text-gray-700 font-medium mt-1 leading-relaxed">
+                                                Open to Senior Cloud, Amazon Connect, and Full-Stack Engineering roles.
+                                            </p>
+                                            <div className="mt-2.5 pt-2 border-t border-girlish-100 flex items-center justify-between text-[11px] text-gray-600 font-semibold">
+                                                <span>5+ Yrs Exp</span>
+                                                <span>60 Days Notice</span>
+                                            </div>
                                         </div>
-                                        <div className="glass-panel p-3.5 rounded-2xl text-center border border-white">
-                                            <span className="font-heading font-black text-xl text-girlish-600">60 Days</span>
-                                            <span className="block text-[10px] text-gray-600 font-semibold mt-0.5">Notice Period</span>
-                                        </div>
-                                        <div className="glass-panel p-3.5 rounded-2xl text-center border border-white">
-                                            <span className="font-heading font-black text-xl text-girlish-600">₹36-40 LPA</span>
-                                            <span className="block text-[10px] text-gray-600 font-semibold mt-0.5">Expected CTC</span>
-                                        </div>
-                                    </div>
-                                </div>
 
-                                <hr className="w-16 mx-auto border-gray-300" />
-
-                                <div>
-                                    <h3 className="font-heading font-bold text-sm text-gray-800 mb-2.5">
-                                        Hire me as freelancer
-                                    </h3>
-                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                        <div className="glass-panel p-3.5 rounded-2xl text-center border border-white">
-                                            <span className="font-heading font-black text-xl text-girlish-600">3+</span>
-                                            <span className="block text-[10px] text-gray-600 font-semibold mt-0.5">Client Served</span>
-                                        </div>
-                                        {/* <div className="glass-panel p-3.5 rounded-2xl text-center border border-white">
-                                            <span className="font-heading font-black text-xl text-girlish-600">Immediately</span>
-                                            <span className="block text-[10px] text-gray-600 font-semibold mt-0.5">Availability</span>
-                                        </div> */}
-                                        <div className="glass-panel p-3.5 rounded-2xl text-center border border-white">
-                                            <span className="font-heading font-black text-xl text-girlish-600">₹999-2500</span>
-                                            <span className="block text-[10px] text-gray-600 font-semibold mt-0.5">Rate / hr</span>
+                                        <div className="glass-panel p-3.5 rounded-2xl border border-white">
+                                            <span className="font-heading font-black text-base text-girlish-600 block">
+                                                Independent Consulting &amp; Builds
+                                            </span>
+                                            <p className="text-xs text-gray-700 font-medium mt-1 leading-relaxed">
+                                                Scoped technical builds, architecture reviews, and automation workflows via milestone proposals.
+                                            </p>
+                                            <div className="mt-2.5 pt-2 border-t border-girlish-100 flex items-center justify-between text-[11px] text-gray-600 font-semibold">
+                                                <span>3+ Clients Served</span>
+                                                {/* <span>Scope-Based</span> */}
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -616,45 +607,55 @@ function App() {
                                         </div>
                                         <div>
                                             <h3 className="font-heading font-bold text-gray-900 text-base sm:text-lg leading-tight">
-                                                Genelabs — CX &amp; AI Automation Studio
+                                                Genelabs — Independent CX &amp; Automation Lab
                                             </h3>
                                             <span className="text-xs font-medium text-girlish-700">
-                                                Founder • Independent Consulting, Product Engineering &amp; R&amp;D
+                                                Independent Consulting, Product Prototyping &amp; Technical R&amp;D
                                             </span>
                                         </div>
                                     </div>
                                     <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-girlish-100 text-girlish-700">
-                                        Startup &amp; Venture Initiative
+                                        Independent Initiative &amp; R&amp;D
                                     </span>
                                 </div>
 
                                 <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
-                                    Alongside my full-time engineering leadership, I founded <strong>Genelabs</strong>—a specialized software development and AI automation studio built to help businesses modernize customer experience (CX) operations and eliminate repetitive manual workflows. We deliver end-to-end cloud contact center migrations, autonomous AI agents, Model Context Protocol servers connecting AI models to live enterprise tools and data. integrations, and custom full-stack products.
+                                    Outside of my primary full-time engineering role, <strong>Genelabs</strong> serves as my umbrella for select independent consulting, technical prototyping, and R&amp;D—helping teams modernize customer experience (CX) workflows and automate manual operations. Through this initiative, I design and deliver scoped cloud contact center solutions, Model Context Protocol (MCP) tool integrations, automated data and QA pipelines, and full-stack web prototypes.
                                 </p>
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                                     <div className="bg-white/80 p-3.5 rounded-xl border border-girlish-100 space-y-1">
                                         <span className="text-xs font-heading font-bold text-girlish-700 flex items-center gap-1.5">
-                                            <i className="fa-solid fa-bullseye text-girlish-500"></i> Core Vision &amp; Goal
+                                            <i className="fa-solid fa-bullseye text-girlish-500"></i> Core Focus &amp; Objective
                                         </span>
                                         <p className="text-xs text-gray-600 leading-relaxed">
-                                            Bridge the gap between enterprise-grade conversational AI and practical business automation—making self-healing voice/chat agents, intelligent routing, and automated QA accessible and ROI-driven for growing organizations.
+                                            Translate practical cloud engineering and applied AI into measurable operational gains—making intelligent routing, natural-language data querying, and automated regression testing reliable and maintainable for growing teams.
                                         </p>
                                     </div>
 
                                     <div className="bg-white/80 p-3.5 rounded-xl border border-girlish-100 space-y-1">
                                         <span className="text-xs font-heading font-bold text-girlish-700 flex items-center gap-1.5">
-                                            <i className="fa-solid fa-layer-group text-girlish-500"></i> What We Build
+                                            <i className="fa-solid fa-layer-group text-girlish-500"></i> Areas of Delivery
                                         </span>
                                         <p className="text-xs text-gray-600 leading-relaxed">
-                                            Amazon Connect &amp; omnichannel CX ecosystems, GenAI RAG assistants, agentic workflow automation, cloud migrations, BPO process tooling, and continuous maintenance across domains.
+                                            Amazon Connect &amp; omnichannel CX workflows, Text-to-SQL &amp; RAG architecture blueprints, automated ETL &amp; Selenium QA suites, MCP integrations, and scoped full-stack web builds.
                                         </p>
                                     </div>
                                 </div>
 
                                 <div className="flex flex-wrap gap-1.5 pt-1">
-                                    {['CX Transformation', 'AI Agents & MCP', 'Amazon Connect', 'Workflow Automation', 'Cloud Migration', 'Full-Stack Products'].map((tag) => (
-                                        <span key={tag} className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-girlish-50 text-girlish-700 border border-girlish-200/70">
+                                    {[
+                                        'CX Workflows',
+                                        'Applied AI & MCP',
+                                        'Amazon Connect',
+                                        'QA & Data Automation',
+                                        'Cloud Architecture',
+                                        'Full-Stack Prototypes',
+                                    ].map((tag) => (
+                                        <span
+                                            key={tag}
+                                            className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-girlish-50 text-girlish-700 border border-girlish-200/70"
+                                        >
                                             {tag}
                                         </span>
                                     ))}
